@@ -24,16 +24,63 @@ const parentBlock = document.querySelector('.parent_block')
 const childBlock = document.querySelector('.child_block')
 
 
-let position = 0
+let positionX = 0
+let positionY = 0
+
+let dx = 1
+let dy = 0
+
 const offsetWidth = parentBlock.clientWidth - childBlock.offsetWidth
+const offsetHeight = parentBlock.clientHeight - childBlock.offsetHeight
 
 const moveBlock = () => {
-    position++
-    childBlock.style.left = position + 'px'
-    if (position < offsetWidth) {
+    if (positionX < offsetWidth && positionY === 0) {
+        positionX++
+        childBlock.style.left = positionX + 'px'
+        requestAnimationFrame(moveBlock)
+    } else if (positionX >= offsetWidth && positionY < offsetHeight) {
+        positionY++
+        childBlock.style.top = positionY + 'px'
+        requestAnimationFrame(moveBlock)
+    } else if (positionY >= offsetHeight && positionX > 0) {
+        positionX--
+        childBlock.style.left = positionX + 'px'
+        requestAnimationFrame(moveBlock)
+    } else if (positionX === 0 && positionY > 0) {
+        positionY--
+        childBlock.style.top = positionY + 'px'
         requestAnimationFrame(moveBlock)
     }
 }
 moveBlock()
 
-//передвижение по вертикале во второй домашке
+//TIMER
+
+const secondsBlock = document.getElementById('seconds');
+const startBtn = document.getElementById('start');
+const stopBtn = document.getElementById('stop');
+const resetBtn = document.getElementById('reset');
+
+let seconds = 0;
+let intervalId = null;
+
+startBtn.addEventListener('click', () => {
+    if (intervalId !== null) return;
+
+    intervalId = setInterval(() => {
+        seconds++;
+        secondsBlock.textContent = seconds;
+    }, 1000);
+});
+
+stopBtn.addEventListener('click', () => {
+    clearInterval(intervalId);
+    intervalId = null;
+});
+
+resetBtn.addEventListener('click', () => {
+    clearInterval(intervalId);
+    intervalId = null;
+    seconds = 0;
+    secondsBlock.textContent = seconds;
+});
